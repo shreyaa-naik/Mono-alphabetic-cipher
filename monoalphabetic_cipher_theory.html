@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Labs - Theory</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mono-alpha-table {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: #f9f9f9;
+        }
+        .mono-alpha-table pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+           
+            <div>
+                <h1>Virtual Labs</h1>
+                <p>An Initiative of MHRD, Govt of India Initiative</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</span>
+            <div class="nav-menu">
+                <a href="list_of_experiments.html">HOME</a>
+                <a href="#">PARTNERS</a>
+                <a href="#">CONTACT</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="title-bar">
+            Computer Science and Engineering &gt; Cryptography &gt; Experiments
+        </div>
+
+        <div class="content-area">
+            <div class="sidebar">
+                <ul>
+                    <li><a href="monoalphabetic_cipher_aim.html">Aim</a></li>
+                    <li><a href="monoalphabetic_cipher_theory.html" class="active">Theory</a></li>
+                    <li><a href="monoalphabetic_cipher_objective.html">Objective</a></li>
+                    <li><a href="monoalphabetic_cipher_procedure.html">Procedure</a></li>
+                    <li><a href="monoalphabetic_cipher_simulation.html">Simulation</a></li>
+                    <li><a href="monoalphabetic_cipher_assignment.html">Assignment</a></li>
+                    <li><a href="monoalphabetic_cipher_references.html">References</a></li>
+                    <li><a href="monoalphabetic_cipher_feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="main-content">
+                <h2>Introduction to Mono-alphabetic Substitution Cipher</h2>
+                <p>The **Mono-alphabetic Substitution Cipher** is a simple but classic method of encryption. It works by replacing each letter in a message with another specific letter from a fixed, randomized alphabet. This process is consistent throughout the entire message. Unlike a shift cipher, which simply shifts letters by a set number of positions, a mono-alphabetic cipher uses a completely scrambled alphabet as its key.</p>
+                
+                <p>For example, if the standard alphabet `A-Z` is the plaintext alphabet, the key would be a shuffled version of it, like `QWERTYUIOPASDFGHJKLZXCVBNM`.</p>
+                
+                <h3>How It Works:</h3>
+                <ol>
+                    <li>**Creating the Key:** A unique key is created by arranging the 26 letters of the alphabet in a random order. This scrambled alphabet is the secret key.</li>
+                    <li>**Encryption:** To encrypt a message, you look up each letter in the plaintext and replace it with the corresponding letter from the key.</li>
+                    <li>**Decryption:** To decrypt, you do the reverse: you find each letter of the ciphertext in the key and replace it with its corresponding letter from the original alphabet.</li>
+                </ol>
+
+                <h3>Example:</h3>
+                <p>Let's use the following substitution table as our key:</p>
+                <div class="mono-alpha-table">
+                    <pre>
+Plaintext:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+Ciphertext: J I B R K T C N O F Q Y G A U Z H S V W M X L D E P
+                    </pre>
+                </div>
+                
+                <p>Using this key, let's encrypt the word "CYPHER".</p>
+                <ul>
+                    <li>**C** in plaintext maps to **B** in ciphertext.</li>
+                    <li>**Y** in plaintext maps to **E** in ciphertext.</li>
+                    <li>**P** in plaintext maps to **Z** in ciphertext.</li>
+                    <li>**H** in plaintext maps to **N** in ciphertext.</li>
+                    <li>**E** in plaintext maps to **K** in ciphertext.</li>
+                    <li>**R** in plaintext maps to **S** in ciphertext.</li>
+                </ul>
+                <p>The encrypted message is **"BZE NKS"**.</p>
+                
+                <p>To decrypt **"BZE NKS"**, you would perform the reverse mapping, finding each ciphertext letter in the key and replacing it with its corresponding plaintext letter, which correctly gives you back **"CYPHER"**.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-column">
+            <h3>Community Links</h3>
+            <ul>
+                <li><a href="#">Sakshat Portal</a></li>
+                <li><a href="#">Outreach Portal</a></li>
+                <li><a href="#">FAQ Virtual Labs</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p>Phone: General Information: 011-26591252</p>
+            <p>Email: <a href="mailto:support@vlabs.ac.in" style="color:#fff;">support@vlabs.ac.in</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="footer-social-icons">
+                <a href="https://vlab.co.in/AGPL_3.0.html">AGPL 3.0</a> & <a href="https://vlab.co.in/CC_BY-NC-SA_4.0.html">Creative Commons</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>AGPL 3.0 & Creative Commons (CC BY-NC-SA 4.0)</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Labs - Two-Part Cipher Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* General Simulation Container Styling */
+        .simulation-container {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .simulation-container h4 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+        .simulation-sections {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .section-box {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .section-box h5 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Form Element Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .form-group textarea, .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .button-group button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            margin: 0 5px;
+            color: #fff;
+            transition: background-color 0.2s;
+        }
+        .encrypt-btn { background-color: #28a745; }
+        .decrypt-btn { background-color: #dc3545; }
+        .random-key-btn { 
+            background-color: #007bff; 
+            margin-left: 10px;
+            flex-shrink: 0;
+        }
+        /* Make it responsive */
+        @media (max-width: 768px) {
+            .simulation-sections {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            
+            <div>
+                <h1>Virtual Labs</h1>
+                <p>An Initiative of MHRD, Govt of India Initiative</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</span>
+            <div class="nav-menu">
+                <a href="list_of_experiments.html">HOME</a>
+                <a href="#">PARTNERS</a>
+                <a href="#">CONTACT</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="title-bar">
+            Computer Science and Engineering &gt; Cryptography &gt; Experiments
+        </div>
+
+        <div class="content-area">
+            <div class="sidebar">
+                <ul>
+                    <li><a href="monoalphabetic_cipher_aim.html">Aim</a></li>
+                    <li><a href="monoalphabetic_cipher_theory.html">Theory</a></li>
+                    <li><a href="monoalphabetic_cipher_objective.html">Objective</a></li>
+                    <li><a href="monoalphabetic_cipher_procedure.html">Procedure</a></li>
+                    <li><a href="monoalphabetic_cipher_simulation.html" class="active">Simulation</a></li>
+                    <li><a href="monoalphabetic_cipher_assignment.html">Assignment</a></li>
+                    <li><a href="monoalphabetic_cipher_references.html">References</a></li>
+                    <li><a href="monoalphabetic_cipher_feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="main-content">
+                <h2>Mono-alphabetic Substitution Cipher</h2>
+                <div class="simulation-container">
+                    <h4>Shared Key Configuration</h4>
+                    <div class="form-group">
+                        <label for="sharedKey">Substitution Key (26 unique letters used for both operations):</label>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="text" id="sharedKey" maxlength="26" placeholder="A-Z, 26 letters" value="QWERTYUIOPASDFGHJKLZXCVBNM" style="flex-grow: 1;">
+                            <button id="generateKeyBtn" class="random-key-btn">Generate Key</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="simulation-sections">
+                    <div class="section-box">
+                        <h5>Part 1: Encryption</h5>
+                        <p>Enter a plaintext message and click "Encrypt" to generate the corresponding ciphertext.</p>
+                        <div class="form-group">
+                            <label for="plaintext">Plaintext Input:</label>
+                            <textarea id="plaintext" rows="4" placeholder="Enter the original message to encrypt...">VIRTUAL LABS IS A GREAT INITIATIVE</textarea>
+                        </div>
+                        <div class="button-group">
+                            <button id="encryptBtn" class="encrypt-btn">Encrypt &rarr;</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="ciphertextOutput">Ciphertext Output (Generated):</label>
+                            <textarea id="ciphertextOutput" rows="4" readonly placeholder="Encrypted message will appear here."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="section-box">
+                        <h5>Part 2: Decryption</h5>
+                        <p>Enter any ciphertext (or copy from the left) and click "Decrypt" to recover the plaintext.</p>
+                        <div class="form-group">
+                            <label for="ciphertextInput">Ciphertext Input:</label>
+                            <textarea id="ciphertextInput" rows="4" placeholder="Enter the ciphertext you want to decrypt..."></textarea>
+                        </div>
+                        <div class="button-group">
+                            <button id="decryptBtn" class="decrypt-btn">&larr; Decrypt</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="plaintextOutput">Plaintext Output (Recovered):</label>
+                            <textarea id="plaintextOutput" rows="4" readonly placeholder="Decrypted message will appear here."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-column">
+            <h3>Community Links</h3>
+            <ul>
+                <li><a href="#">Sakshat Portal</a></li>
+                <li><a href="#">Outreach Portal</a></li>
+                <li><a href="#">FAQ Virtual Labs</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p>Phone: General Information: 011-26591252</p>
+            <p>Email: <a href="mailto:support@vlabs.ac.in" style="color:#fff;">support@vlabs.ac.in</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="footer-social-icons">
+                <a href="https://vlab.co.in/AGPL_3.0.html">AGPL 3.0</a> & <a href="https://vlab.co.in/CC_BY-NC-SA_4.0.html">Creative Commons</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>AGPL 3.0 & Creative Commons (CC BY-NC-SA 4.0)</p>
+        </div>
+    </footer>
+
+    <script>
+        const sharedKeyInput = document.getElementById('sharedKey');
+        const plaintextInput = document.getElementById('plaintext');
+        const ciphertextOutput = document.getElementById('ciphertextOutput');
+        const ciphertextInput = document.getElementById('ciphertextInput');
+        const plaintextOutput = document.getElementById('plaintextOutput');
+        
+        const generateKeyBtn = document.getElementById('generateKeyBtn');
+        const encryptBtn = document.getElementById('encryptBtn');
+        const decryptBtn = document.getElementById('decryptBtn');
+
+        const alphabet = "abcdefghijklmnopqrstuvwxyz";
+
+        // Helper function to validate and normalize the key
+        function validateKey(key) {
+            const normalizedKey = key.toLowerCase();
+            if (normalizedKey.length !== 26 || new Set(normalizedKey).size !== 26) {
+                alert("Please ensure the key is exactly 26 unique letters (A-Z).");
+                return null;
+            }
+            return normalizedKey;
+        }
+
+        // Generate a random key (permutation of the alphabet)
+        function generateRandomKey() {
+            const arr = alphabet.split('');
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            sharedKeyInput.value = arr.join('').toUpperCase();
+        }
+        
+        // --- Encryption Logic (Part 1) ---
+        function encryptText() {
+            const key = validateKey(sharedKeyInput.value);
+            if (!key) return;
+
+            const plaintext = plaintextInput.value.toLowerCase();
+            let ciphertext = '';
+
+            // Map plaintext character to key character
+            for (const char of plaintext) {
+                const index = alphabet.indexOf(char);
+                if (index !== -1) {
+                    ciphertext += key[index]; // Substitution
+                } else {
+                    ciphertext += char; // Keep spaces/punctuation
+                }
+            }
+            
+            ciphertextOutput.value = ciphertext.toUpperCase();
+        }
+
+        // --- Decryption Logic (Part 2) ---
+        function decryptText() {
+            const key = validateKey(sharedKeyInput.value);
+            if (!key) return;
+
+            const ciphertext = ciphertextInput.value.toLowerCase();
+            let plaintext = '';
+            
+            // Map key character back to original alphabet character
+            for (const char of ciphertext) {
+                const index = key.indexOf(char); // Find the position of the cipher char in the key
+                if (index !== -1) {
+                    plaintext += alphabet[index]; // Use that position to get the original char
+                } else {
+                    plaintext += char; // Keep spaces/punctuation
+                }
+            }
+            
+            plaintextOutput.value = plaintext.toUpperCase();
+        }
+
+        // Event Listeners
+        generateKeyBtn.addEventListener('click', generateRandomKey);
+        encryptBtn.addEventListener('click', encryptText);
+        decryptBtn.addEventListener('click', decryptText);
+    </script>
+</body>
+</html>

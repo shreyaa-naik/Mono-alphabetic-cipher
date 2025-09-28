@@ -1,0 +1,260 @@
+/* General body reset and font */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; /* Light grey background for the overall page */
+    color: #333; /* Default text color */
+    line-height: 1.6;
+}
+
+/* Header Section */
+.header {
+    background-color: #fff; /* White background for header */
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 2px solid #ccc; /* Light grey border at the bottom */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Subtle shadow for depth */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-left img {
+    height: 60px; /* Logo height */
+    margin-right: 15px;
+}
+
+.header-left h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #007bff; /* Blue color for "Virtual Labs" title */
+    margin: 0;
+}
+
+.header-left p {
+    font-size: 12px;
+    margin: 0;
+    color: #666; /* Darker grey for the subtitle */
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.header-right .stars {
+    color: gold; /* Gold color for stars */
+    margin-right: 20px;
+    font-size: 20px;
+    letter-spacing: 2px; /* Spacing between stars */
+}
+
+.header-right .nav-menu a {
+    color: #333; /* Dark text for navigation links */
+    text-decoration: none;
+    padding: 10px 15px;
+    font-weight: bold;
+    transition: color 0.3s ease; /* Smooth hover effect */
+}
+
+.header-right .nav-menu a:hover {
+    color: #007bff; /* Blue on hover */
+}
+
+/* Main Content Container */
+.main-container {
+    background-color: #fff; /* White background for the main content area */
+    margin: 20px;
+    padding: 20px;
+    border-radius: 5px; /* Slightly rounded corners */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* General shadow for the container */
+    overflow: hidden; /* Ensures content doesn't spill out */
+}
+
+/* Title Bar (e.g., Computer Science and Engineering) */
+.title-bar {
+    background-color: #007bff; /* Vibrant blue background */
+    color: #fff; /* White text */
+    padding: 10px 20px;
+    font-size: 22px;
+    font-weight: bold;
+    /* Negative margins to extend to the container edges, mimicking the image */
+    margin: -20px -20px 20px -20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Shadow for the title bar */
+}
+
+/* Content Area (Sidebar + Main Content) */
+.content-area {
+    display: flex; /* Flexbox for side-by-side layout */
+    margin-top: 20px; /* Space below the title bar */
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 20%; /* Adjusted width for sidebar */
+    padding-right: 20px;
+    border-right: 1px solid #eee; /* Light border separating sidebar from main content */
+    flex-shrink: 0; /* Prevent shrinking on smaller screens if other content is wide */
+}
+
+.sidebar ul {
+    list-style-type: none; /* Remove bullet points */
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li a {
+    display: block; /* Make the whole area clickable */
+    padding: 10px 15px;
+    color: #333; /* Dark text for sidebar links */
+    text-decoration: none;
+    border-left: 3px solid transparent; /* Transparent border for inactive links */
+    transition: all 0.2s ease; /* Smooth transition for hover/active states */
+}
+
+.sidebar li a:hover {
+    background-color: #f8f8f8; /* Light background on hover */
+    color: #007bff;
+}
+
+.sidebar li a.active {
+    color: #007bff; /* Blue text for active link */
+    font-weight: bold;
+    background-color: #e6f0ff; /* Light blue background for active link */
+    border-left: 3px solid #007bff; /* Blue border for active link */
+}
+
+/* Main Content Area */
+.main-content {
+    width: 80%; /* Adjusted width for main content */
+    padding-left: 30px; /* More space from sidebar */
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.main-content h2 {
+    color: #007bff; /* Blue heading for section titles */
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.main-content p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.main-content ol, .main-content ul {
+    padding-left: 25px; /* Indent lists */
+    margin-top: 10px;
+}
+
+.main-content ol li, .main-content ul li {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #555;
+}
+
+.main-content ol li a {
+    color: #007bff; /* Blue links in experiment list */
+    text-decoration: none;
+}
+
+.main-content ol li a:hover {
+    text-decoration: underline;
+}
+
+.star-rating {
+    color: gold; /* Gold stars for ratings */
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+.feedback-link {
+    display: inline-block; /* Allows padding and margin */
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.feedback-link:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* Footer Section */
+.footer {
+    background-color: #333; /* Dark grey background for footer */
+    color: #fff; /* White text */
+    padding: 30px 20px; /* Increased padding */
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap; /* Allow columns to wrap on smaller screens */
+    margin-top: 20px; /* Space between main content and footer */
+}
+
+.footer-column {
+    width: 28%; /* Adjusted width for columns */
+    min-width: 220px; /* Minimum width to prevent crushing */
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    font-size: 16px;
+    border-bottom: 1px solid #666; /* Lighter grey border */
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: #007bff; /* Blue on hover */
+}
+
+.footer-column p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.footer-social-icons a {
+    margin-right: 10px;
+    font-size: 20px;
+    color: #fff; /* White icons */
+    transition: color 0.3s ease;
+}
+
+.footer-social-icons a:hover {
+    color: #007bff; /* Blue on hover */
+}
+
+.footer-bottom {
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 30px; /* More space from columns */
+    padding-top: 15px;
+    border-top: 1px solid #555; /* Separator line */
+    color: #ccc;
+}
